@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tạo QR VietQR</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f2f4f8;
+        text-align:center;
+        padding:40px;
+    }
+
+    .box{
+        background:white;
+        padding:30px;
+        max-width:420px;
+        margin:auto;
+        border-radius:15px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h2{
+        margin-bottom:20px;
+    }
+
+    input, select{
+        width:100%;
+        padding:10px;
+        margin:10px 0;
+        border-radius:8px;
+        border:1px solid #ccc;
+        font-size:15px;
+    }
+
+    button{
+        background:#2d6cdf;
+        color:white;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        font-size:16px;
+        cursor:pointer;
+        width:100%;
+        margin-top:10px;
+    }
+
+    button:hover{
+        background:#1f4fb3;
+    }
+
+    img{
+        margin-top:20px;
+        max-width:100%;
+        border-radius:12px;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Tạo mã QR VietQR</h2>
+
+    <input type="number" id="amount" placeholder="Nhập số tiền (VD: 50000)">
+    <input type="text" id="description" placeholder="Nội dung chuyển khoản">
+
+    <label><b>Template</b></label>
+    <select id="template">
+        <option value="compact">compact</option>
+        <option value="compact2">compact2</option>
+        <option value="qr_only">qr_only</option>
+        <option value="print">print</option>
+    </select>
+
+    <button onclick="taoQR()">Tạo mã QR</button>
+
+    <div id="qrImage"></div>
+</div>
+
+<script>
+function taoQR(){
+    const bankID = "MB";
+    const accountNo = "899991701";
+    const accountName = "LE DINH NHAT BANG";
+
+    const amount = document.getElementById("amount").value;
+    const description = encodeURIComponent(document.getElementById("description").value);
+    const template = document.getElementById("template").value;
+
+    let link = `https://img.vietqr.io/image/${bankID}-${accountNo}-${template}.png?accountName=${encodeURIComponent(accountName)}`;
+
+    if(amount){
+        link += `&amount=${amount}`;
+    }
+
+    if(description){
+        link += `&addInfo=${description}`;
+    }
+
+    document.getElementById("qrImage").innerHTML =
+        `<img src="${link}" alt="QR Code">`;
+}
+</script>
+
+</body>
+</html>
